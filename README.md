@@ -12,18 +12,13 @@ A Jekyll-based static site. GitHub Pages builds it automatically — just add ma
 - `_templates/` — writing templates (not published); `activity-template.md` is the outline for activity posts
 - `_layouts/`, `_includes/` — page templates
 - `assets/css/style.css` — styling
-- `_cv/cv.md` — CV source (edit this); `_cv/cv.css` — PDF styling; `_cv/build.sh` — builds `assets/cv.pdf`
-- `assets/cv.pdf` — generated CV, downloaded by the CV icon on the home page
+- `assets/cv.pdf` — CV, downloaded by the CV icon on the home page (a PDF export of the CV Google Doc)
 - `assets/profile.webp` — profile photo on the home page
 - `assets/images/research/` — images used by research cards
 
 ## Updating the CV
 
-Edit `_cv/cv.md`, then rebuild the PDF (needs pandoc and Edge/Chrome) and commit both:
-
-```bash
-bash _cv/build.sh
-```
+The CV is written in Google Docs. Export it as PDF (File → Download → PDF) and replace `assets/cv.pdf` with it.
 
 ## Adding a note
 
