@@ -12,7 +12,7 @@ A Jekyll-based static site. GitHub Pages builds it automatically — just add ma
 - `_templates/` — writing templates (not published); `activity-template.md` is the outline for activity posts
 - `_layouts/`, `_includes/` — page templates
 - `assets/css/style.css` — styling
-- `cv.html` — the CV tab (`/cv/`): the CV as text, copied from the CV Google Doc
+- `cv.md` — the CV tab (`/cv/`): the CV in markdown, copied from the CV Google Doc
 - `assets/cv.pdf` — CV PDF, downloaded from the CV tab and by the CV icon on the home page (a PDF export of the CV Google Doc)
 - `assets/profile.webp` — profile photo on the home page
 - `assets/images/research/` — images used by research cards
@@ -22,7 +22,7 @@ A Jekyll-based static site. GitHub Pages builds it automatically — just add ma
 The CV is written in Google Docs. After editing it:
 
 1. Export it as PDF (File → Download → PDF) and replace `assets/cv.pdf` with it (the Download PDF button and the CV icon).
-2. Update the text in `cv.html` to match, so the CV tab shows the same content.
+2. Update `cv.md` to match, so the CV tab shows the same content.
 
 ## Adding a note
 
