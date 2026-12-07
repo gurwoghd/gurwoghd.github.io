@@ -1,0 +1,64 @@
+---
+layout: default
+title: CV
+permalink: /cv/
+---
+
+<div class="cv-header">
+  <h1>CV</h1>
+  <a class="cv-download" href="{{ site.social.cv | relative_url }}" download="Hyeokjae_Hong_CV.pdf">Download PDF</a>
+</div>
+
+<div class="cv-viewer" id="cv-viewer" data-src="{{ site.social.cv | relative_url }}">
+  <p class="cv-fallback" id="cv-fallback">Loading CV… If it doesn't appear, <a href="{{ site.social.cv | relative_url }}">open the PDF directly</a>.</p>
+</div>
+
+<script type="module">
+import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+
+const viewer = document.getElementById('cv-viewer');
+const fallback = document.getElementById('cv-fallback');
+let pdf = null;
+let lastWidth = 0;
+
+async function render() {
+  const width = viewer.clientWidth;
+  if (!pdf || width === lastWidth) return;
+  lastWidth = width;
+  const dpr = window.devicePixelRatio || 1;
+  const pages = [];
+  for (let n = 1; n <= pdf.numPages; n++) {
+    const page = await pdf.getPage(n);
+    const base = page.getViewport({ scale: 1 });
+    const viewport = page.getViewport({ scale: (width / base.width) * dpr });
+    const canvas = document.createElement('canvas');
+    canvas.className = 'cv-page';
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', `CV page ${n} of ${pdf.numPages}`);
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+    pages.push(canvas);
+  }
+  viewer.replaceChildren(...pages);
+}
+
+try {
+  pdf = await pdfjsLib.getDocument(viewer.dataset.src).promise;
+  await render();
+  let timer;
+  window.addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = setTimeout(render, 200);
+  });
+} catch (err) {
+  fallback.textContent = '';
+  fallback.append("The CV couldn't be displayed here. ");
+  const a = document.createElement('a');
+  a.href = viewer.dataset.src;
+  a.textContent = 'Open the PDF directly';
+  fallback.append(a, '.');
+}
+</script>

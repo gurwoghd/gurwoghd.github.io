@@ -12,7 +12,8 @@ A Jekyll-based static site. GitHub Pages builds it automatically — just add ma
 - `_templates/` — writing templates (not published); `activity-template.md` is the outline for activity posts
 - `_layouts/`, `_includes/` — page templates
 - `assets/css/style.css` — styling
-- `assets/cv.pdf` — CV, downloaded by the CV icon on the home page (a PDF export of the CV Google Doc)
+- `cv.html` — the CV tab (`/cv/`): renders `assets/cv.pdf` in the browser with PDF.js
+- `assets/cv.pdf` — CV, shown on the CV tab and downloaded by the CV icon on the home page (a PDF export of the CV Google Doc)
 - `assets/profile.webp` — profile photo on the home page
 - `assets/images/research/` — images used by research cards
 
