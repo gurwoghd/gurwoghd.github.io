@@ -4,7 +4,7 @@ A Jekyll-based static site. GitHub Pages builds it automatically — just add ma
 
 ## Structure
 
-- `index.md` — home page (bio, profile photo, experience)
+- `index.md` — home page (profile photo, bio, currently studying)
 - `_includes/social-links.html` — icon-button links (email, CV, LinkedIn, GitHub), sourced from `social:` in `_config.yml`
 - `_posts/` — notes (`YYYY-MM-DD-title.md`, listed at `/notes/`)
 - `_research/` — research projects / papers (listed at `/research/`)
@@ -12,14 +12,17 @@ A Jekyll-based static site. GitHub Pages builds it automatically — just add ma
 - `_templates/` — writing templates (not published); `activity-template.md` is the outline for activity posts
 - `_layouts/`, `_includes/` — page templates
 - `assets/css/style.css` — styling
-- `cv.html` — the CV tab (`/cv/`): renders `assets/cv.pdf` in the browser with PDF.js
-- `assets/cv.pdf` — CV, shown on the CV tab and downloaded by the CV icon on the home page (a PDF export of the CV Google Doc)
+- `cv.html` — the CV tab (`/cv/`): the CV as text, copied from the CV Google Doc
+- `assets/cv.pdf` — CV PDF, downloaded from the CV tab and by the CV icon on the home page (a PDF export of the CV Google Doc)
 - `assets/profile.webp` — profile photo on the home page
 - `assets/images/research/` — images used by research cards
 
 ## Updating the CV
 
-The CV is written in Google Docs. Export it as PDF (File → Download → PDF) and replace `assets/cv.pdf` with it.
+The CV is written in Google Docs. After editing it:
+
+1. Export it as PDF (File → Download → PDF) and replace `assets/cv.pdf` with it (the Download PDF button and the CV icon).
+2. Update the text in `cv.html` to match, so the CV tab shows the same content.
 
 ## Adding a note
 

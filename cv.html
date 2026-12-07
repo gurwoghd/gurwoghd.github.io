@@ -9,56 +9,125 @@ permalink: /cv/
   <a class="cv-download" href="{{ site.social.cv | relative_url }}" download="Hyeokjae_Hong_CV.pdf">Download PDF</a>
 </div>
 
-<div class="cv-viewer" id="cv-viewer" data-src="{{ site.social.cv | relative_url }}">
-  <p class="cv-fallback" id="cv-fallback">Loading CV… If it doesn't appear, <a href="{{ site.social.cv | relative_url }}">open the PDF directly</a>.</p>
+<div class="cv">
+
+<section class="cv-section">
+  <h2 class="cv-name">Hyeokjae Hong</h2>
+  <ul class="cv-contact">
+    <li>email: <a href="mailto:{{ site.social.email }}">{{ site.social.email }}</a></li>
+    <li>website: <a href="{{ site.url }}">gurwoghd.github.io</a></li>
+    <li>github: <a href="{{ site.social.github }}">{{ site.social.github }}</a></li>
+  </ul>
+</section>
+
+<section class="cv-section">
+  <h2>Interest</h2>
+  <p>I am interested in changing the world and making life more convenient with AI. For that, I think AI should self-evolve with several inputs, such as language, audio, and visual information, and be able to define and take efficient actions.</p>
+</section>
+
+<section class="cv-section">
+  <h2>Education</h2>
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="cv-entry-title">GIST (Gwangju Institute of Science and Technology), Korea</span>
+      <span class="cv-entry-date">2023.03 – present</span>
+    </div>
+    <p class="cv-entry-sub">B.S. EECS (Electrical Engineering and Computer Science), Minor in Mathematics</p>
+    <ul>
+      <li>GPA: 3.68/4.5</li>
+      <li>Major GPA: 4.1/4.5</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cv-section">
+  <h2>Experience</h2>
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="cv-entry-title">Alternative Military Service</span>
+      <span class="cv-entry-date">2025.03 – 2026.12</span>
+    </div>
+  </div>
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="cv-entry-title">Backend Developer @ GSA InfoTeam</span>
+      <span class="cv-entry-date">2024.04 – 2024.12</span>
+    </div>
+    <ul>
+      <li>GISTalk: a service where GIST students can rate courses and write reviews.</li>
+      <li>Organized ERD and implemented backend services and testing.</li>
+      <li>Skills: PostgreSQL, TypeScript, NestJS, Prisma</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cv-section">
+  <h2>Certifications</h2>
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="cv-entry-title">SQLD</span>
+      <span class="cv-entry-date">2025.09</span>
+    </div>
+  </div>
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="cv-entry-title">ADSP (데이터분석준전문가)</span>
+      <span class="cv-entry-date">2025.11</span>
+    </div>
+  </div>
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="cv-entry-title">Industrial Engineer Information Processing (정보처리산업기사)</span>
+      <span class="cv-entry-date">2025.09</span>
+    </div>
+  </div>
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="cv-entry-title">Korean History Proficiency Test, Level 1 (한국사능력검정시험 1급)</span>
+      <span class="cv-entry-date">2025.08</span>
+    </div>
+  </div>
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="cv-entry-title">TOEIC – 915</span>
+      <span class="cv-entry-date">2026.03</span>
+    </div>
+  </div>
+</section>
+
+<section class="cv-section">
+  <h2>Related Course</h2>
+  <h3>Mathematics</h3>
+  <ul class="cv-courses">
+    <li><span>Single Variable Calculus</span><span>A0</span></li>
+    <li><span>Multivariable Calculus</span><span>A0</span></li>
+    <li><span>Linear Algebra</span><span>A0</span></li>
+  </ul>
+  <h3>Computer Science</h3>
+  <ul class="cv-courses">
+    <li><span>Algorithm</span><span>A+</span></li>
+    <li><span>Data Structures</span><span>A0</span></li>
+    <li><span>Object Oriented Programming</span><span>A0</span></li>
+  </ul>
+</section>
+
+<section class="cv-section">
+  <h2>Others</h2>
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="cv-entry-title">Einstein Class (아인슈타인클래스)</span>
+      <span class="cv-entry-date">2024.01 – 2024.02</span>
+    </div>
+    <p>I taught school subjects (Korean, English, math, and science) and hands-on activities.</p>
+  </div>
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="cv-entry-title">WFK IT Volunteer Program (Laos on-site, Jordan online)</span>
+      <span class="cv-entry-date">2023.07 – 2023.08</span>
+    </div>
+    <p>I taught basics of Python and machine learning with scikit-learn: linear regression, logistic regression, SVM, and Perceptron.</p>
+    <p class="cv-skills">Skills: Python, scikit-learn, NumPy, Pandas, Matplotlib</p>
+  </div>
+</section>
+
 </div>
-
-<script type="module">
-import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-  'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
-
-const viewer = document.getElementById('cv-viewer');
-const fallback = document.getElementById('cv-fallback');
-let pdf = null;
-let lastWidth = 0;
-
-async function render() {
-  const width = viewer.clientWidth;
-  if (!pdf || width === lastWidth) return;
-  lastWidth = width;
-  const dpr = window.devicePixelRatio || 1;
-  const pages = [];
-  for (let n = 1; n <= pdf.numPages; n++) {
-    const page = await pdf.getPage(n);
-    const base = page.getViewport({ scale: 1 });
-    const viewport = page.getViewport({ scale: (width / base.width) * dpr });
-    const canvas = document.createElement('canvas');
-    canvas.className = 'cv-page';
-    canvas.width = Math.floor(viewport.width);
-    canvas.height = Math.floor(viewport.height);
-    canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', `CV page ${n} of ${pdf.numPages}`);
-    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-    pages.push(canvas);
-  }
-  viewer.replaceChildren(...pages);
-}
-
-try {
-  pdf = await pdfjsLib.getDocument(viewer.dataset.src).promise;
-  await render();
-  let timer;
-  window.addEventListener('resize', () => {
-    clearTimeout(timer);
-    timer = setTimeout(render, 200);
-  });
-} catch (err) {
-  fallback.textContent = '';
-  fallback.append("The CV couldn't be displayed here. ");
-  const a = document.createElement('a');
-  a.href = viewer.dataset.src;
-  a.textContent = 'Open the PDF directly';
-  fallback.append(a, '.');
-}
-</script>
