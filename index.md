@@ -16,6 +16,5 @@ I am an undergraduate student at GIST, majoring in EECS and minoring in Mathemat
 
 Preparing to return to GIST by building a stronger foundation for machine learning:
 
-- Linear Algebra (reviewing)
 - Statistical Learning
 - PyTorch
